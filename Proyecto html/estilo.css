@@ -1,0 +1,171 @@
+/* ============================
+   VARIABLES
+   Define variables de colores y valores reutilizables usados en todo el sitio.
+   - --primary: color principal (botones y acentos)
+   - --dark, --light: colores base para texto y fondo
+   - --accent: color destacado
+   - --gray: fondo general de la página
+   ============================ */
+:root {
+    --primary: #d35400; /* Naranja quemado */
+    --dark: #1a1a1a;
+    --light: #ffffff;
+    --accent: #f1c40f;
+    --gray: #f4f4f4;
+}
+
+/* ============================
+   RESET GLOBAL
+   Normaliza `box-sizing`, `margin` y `padding` para todos los elementos.
+   ============================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================
+   BODY
+   Estilos base del documento: tipografía, color de fondo y comportamiento de scroll.
+   ============================ */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--gray);
+    color: var(--dark);
+    scroll-behavior: smooth;
+}
+
+/* ============================
+   NAVBAR
+   Barra de navegación fija en la parte superior: layout, colores y posicionamiento.
+   ============================ */
+.navbar {
+    background-color: var(--dark);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+   top: 12px; /* desplazado un poco hacia abajo para separar del borde superior */
+    z-index: 1000;
+}
+
+/* ============================
+   LOGO
+   Estilos tipográficos del logotipo principal.
+   ============================ */
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+}
+
+.logo span { color: var(--accent); }
+
+/* ============================
+   NAV LINKS
+   Estilos para la lista de navegación y los enlaces.
+   ============================ */
+nav ul { display: flex; list-style: none; gap: 20px; }
+nav a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; }
+
+/* ============================
+   HERO SECTION
+   Sección principal con imagen de fondo, texto centrado y llamada a la acción.
+   ============================ */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem; }
+
+/* ============================
+   BOTÓN PRINCIPAL
+   Estilo reutilizable para botones principales (CTA).
+   ============================ */
+.btn-main { 
+    background: var(--primary); 
+    color: white; 
+    padding: 12px 30px; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    
+    /* CAMBIOS AQUÍ */
+    display: inline-block; /* Permite que el margen superior funcione */
+    margin-top: 40px;      /* Aumentamos de 20px a 40px para que baje más */
+    transition: transform 0.3s ease; /* Opcional: para que se sienta fluido */
+}
+
+.btn-main:hover {
+    transform: scale(1.05); /* El botón crece un poquito al pasar el mouse */
+    background: #a04000;    /* Un naranja más oscuro al pasar el cursor */
+}
+
+/* ============================
+   SECCIÓN DE PRODUCTOS (GRID)
+   Contenedor principal, título y rejilla responsiva para mostrar productos.
+   ============================ */
+.container { padding: 50px 5%; max-width: 1200px; margin: auto; }
+.section-title { text-align: center; margin-bottom: 40px; font-size: 2rem; position: relative; }
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ============================
+   TARJETA (CARD)
+   Estilos de las tarjetas de producto: fondo, bordes redondeados, sombras y animación al pasar el cursor.
+   ============================ */
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card:hover { transform: translateY(-10px); }
+.card-img { height: 200px; background-size: cover; background-position: center; }
+.card-info { padding: 20px; text-align: center; }
+.price { display: block; margin-top: 10px; color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+
+/* ============================
+   BOTÓN FLOTANTE WHATSAPP
+   Icono fijo en la esquina inferior derecha para acceso rápido a WhatsApp.
+   ============================ */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25d366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+.whatsapp-float img { width: 35px; }
+
+/* ============================
+   MEDIA QUERIES / RESPONSIVE
+   Ajustes para pantallas pequeñas (móvil/tablet).
+   ============================ */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 10px; }
+    .hero-content h1 { font-size: 2rem; }
+}
